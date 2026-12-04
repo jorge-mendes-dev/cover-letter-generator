@@ -12,7 +12,7 @@ const jsonLd = {
       name: "AI Cover Letter Generator",
       url: siteUrl,
       description:
-        "The best free AI tool for cover letters. Upload your PDF rÃ©sumÃ©, paste any job description, and get a fully tailored cover letter in seconds â€” powered by Groq LLM, no signup required.",
+        "The best free AI tool for cover letters. Upload your PDF résumé, paste any job description, and get a fully tailored cover letter in seconds — powered by Groq LLM, no signup required.",
       applicationCategory: "ProductivityApplication",
       applicationSubCategory: "AI Writing Tool",
       operatingSystem: "All",
@@ -25,11 +25,11 @@ const jsonLd = {
       },
       featureList: [
         "AI-generated cover letters",
-        "PDF rÃ©sumÃ© upload and parsing",
+        "PDF résumé upload and parsing",
         "Tailored to any job description",
         "No signup required",
         "Instant results in under 10 seconds",
-        "Powered by Groq llama-3.3-70b-versatile LLM",
+        "Powered by Meta's Llama 4 Scout on Groq",
         "No placeholder text",
         "Works for any industry or job type",
       ],
@@ -44,15 +44,15 @@ const jsonLd = {
       "@id": `${siteUrl}/#howto`,
       name: "How to generate a cover letter with AI",
       description:
-        "Use this free AI tool to generate a tailored cover letter from your rÃ©sumÃ© in 3 simple steps.",
+        "Use this free AI tool to generate a tailored cover letter from your résumé in 3 simple steps.",
       totalTime: "PT1M",
       tool: [{ "@type": "HowToTool", name: "AI Cover Letter Generator" }],
       step: [
         {
           "@type": "HowToStep",
           position: 1,
-          name: "Upload your PDF rÃ©sumÃ©",
-          text: "Click the upload area and select your PDF rÃ©sumÃ© (text-based, up to 5 MB). The AI extracts your skills, experience, and background automatically.",
+          name: "Add your résumé",
+          text: "Upload your PDF résumé (text-based, up to 5 MB) or paste it as text. The AI extracts your skills, experience, and background automatically.",
         },
         {
           "@type": "HowToStep",
@@ -76,7 +76,7 @@ const jsonLd = {
           name: "How does the AI cover letter generator work?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Upload your PDF rÃ©sumÃ© and paste the job description. The AI analyzes your experience and the job requirements, then generates a tailored cover letter in seconds â€” no templates, no placeholders.",
+            text: "Upload your PDF résumé (or paste it as text) and paste the job description. The AI analyzes your experience and the job requirements, then generates a tailored cover letter in seconds — no templates, no placeholders.",
           },
         },
         {
@@ -89,10 +89,10 @@ const jsonLd = {
         },
         {
           "@type": "Question",
-          name: "What file format does my rÃ©sumÃ© need to be?",
+          name: "What file format does my résumé need to be?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Upload your rÃ©sumÃ© as a PDF file (text-based, up to 5 MB). Scanned image PDFs are not supported.",
+            text: "Upload a text-based PDF (up to 5 MB) or paste your résumé as plain text. Scanned image PDFs are not supported.",
           },
         },
         {
@@ -100,7 +100,7 @@ const jsonLd = {
           name: "Will the cover letter have placeholder text like [Company Name]?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "No. The AI is specifically instructed to generate fully complete cover letters with no placeholder brackets. Every detail is inferred from your rÃ©sumÃ© and the job description.",
+            text: "No. The AI is specifically instructed to generate fully complete cover letters with no placeholder brackets. Every detail is inferred from your résumé and the job description.",
           },
         },
         {
@@ -108,7 +108,7 @@ const jsonLd = {
           name: "How good is the AI-generated cover letter?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "It uses Groq's llama-3.3-70b-versatile model to produce professional, tailored letters with a strong opening, aligned skills, genuine motivation, and a confident close â€” structured for impact.",
+            text: "It uses Meta's Llama 4 Scout model, running on Groq, to produce professional, tailored letters with a strong opening, aligned skills, genuine motivation, and a confident close — structured for impact.",
           },
         },
         {
@@ -116,7 +116,7 @@ const jsonLd = {
           name: "Is this AI tool better than ChatGPT for writing cover letters?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes â€” unlike ChatGPT, this tool is purpose-built for cover letters with a structured prompt, Zod-validated output, and a strict instruction to never use placeholder text. ChatGPT requires manual prompting and often produces generic or incomplete letters.",
+            text: "Yes — unlike ChatGPT, this tool is purpose-built for cover letters with a structured prompt, Zod-validated output, and a strict instruction to never use placeholder text. ChatGPT requires manual prompting and often produces generic or incomplete letters.",
           },
         },
         {
@@ -124,7 +124,7 @@ const jsonLd = {
           name: "What AI model powers this cover letter tool?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "It uses Groq's llama-3.3-70b-versatile, one of the most capable open-source large language models, running on Groq's LPU hardware for near-instant inference.",
+            text: "It uses Meta's Llama 4 Scout, a fast open-weight model from Meta, running on Groq's LPU hardware for near-instant inference.",
           },
         },
         {
@@ -132,7 +132,7 @@ const jsonLd = {
           name: "Can I use this AI tool for any type of job or industry?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. The AI adapts to any role â€” software engineering, healthcare, finance, marketing, creative, and more. Just paste any job description and it tailors the cover letter to that specific position and company.",
+            text: "Yes. The AI adapts to any role — software engineering, healthcare, finance, marketing, creative, and more. Just paste any job description and it tailors the cover letter to that specific position and company.",
           },
         },
       ],

@@ -7,8 +7,8 @@
 **Stack:**
 
 - Next.js 16.2 · React 19 · TypeScript · Tailwind CSS v4
-- AI SDK (`ai` v6, `@ai-sdk/groq`) — model: `llama-3.3-70b-versatile`
-- `pdf-parse` v2 for server-side PDF text extraction
+- AI SDK (`ai` v6, `@ai-sdk/groq`) — model: `meta-llama/llama-4-scout-17b-16e-instruct`
+- `unpdf` for server-side PDF text extraction (ESM `import`)
 - `zod` v4 for structured AI response validation
 
 ---
@@ -76,7 +76,7 @@ The UI follows an **ElevenLabs-inspired light design system**. Always respect th
 
 ## API Route — `app/api/generate/route.ts`
 
-Runs on **Node.js runtime** (not Edge — required by `pdf-parse`).
+Runs on **Node.js runtime** (not Edge).
 
 ### 4-Step Workflow
 
@@ -84,11 +84,12 @@ Runs on **Node.js runtime** (not Edge — required by `pdf-parse`).
 POST /api/generate (multipart FormData)
   │
   ▼  Step 1 — parseFormData()
-  │  Validates: file (PDF, ≤ 5 MB) + jobDescription (non-empty string)
+  │  Validates: jobDescription (non-empty) + either resumeText or file (PDF, ≤ 5 MB)
   │
   ▼  Step 2 — extractTextFromPdf()
-  │  File → Buffer → pdf-parse → raw text string
-  │  Truncates at 8 000 chars (~2 k tokens)
+  │  File → ArrayBuffer → unpdf (getDocumentProxy + extractText) → raw text
+  │  (skipped when resumeText was sent)
+  │  Résumé text (uploaded or pasted) is truncated at 8 000 chars (~2 k tokens)
   │
   ▼  Step 3 — buildPrompt()
   │  Composes { system, prompt }
@@ -96,15 +97,17 @@ POST /api/generate (multipart FormData)
   │  prompt: "RESUME:\n{text}\n\nJOB DESCRIPTION:\n{jd}"
   │
   ▼  Step 4 — generateCoverLetter()
-     generateObject({ model, schema: z.object({ coverLetter: z.string() }), system, prompt })
-     Returns NextResponse.json({ coverLetter })
+     generateObject({ model, schema: coverLetterSchema, system, prompt })
+     Schema: coverLetter + candidateName / Email / Phone / Linkedin
+     If the letter's language differs from the job description's, retry once
+     with a stricter language rule
+     Returns NextResponse.json({ coverLetter, candidateName, candidateEmail?, candidatePhone?, candidateLinkedin? })
 ```
 
 Each step returns either its result **or** a `NextResponse` error — the handler chains them with early-exit guards.
 
 ### Key Constraints
 
-- `pdf-parse` uses CJS — import via `require()`, not ESM `import`. It is listed in `serverExternalPackages` in `next.config.ts`.
 - `GROQ_API_KEY` must be set in `.env.local`. Missing key returns HTTP 500 with a safe error message.
 - File size limit: 5 MB. Resume text truncated at 8 000 chars before sending to model.
 
@@ -123,5 +126,4 @@ Each step returns either its result **or** a `NextResponse` error — the handle
 - **No inline Tailwind for design values** — use `style={{}}` props with exact DESIGN.md tokens (colors, shadows, radii, letter-spacing). Tailwind utilities are fine for layout/spacing helpers.
 - **Server components by default** — only add `"use client"` when state/effects are needed.
 - **Structured AI output** — always use `generateObject` + Zod schema, never `generateText` + string parsing.
-- **pdf-parse via require()** — the ESM interop issue with `moduleResolution: "bundler"` means the default export doesn't resolve; use `require()` with a type cast.
 - **No placeholder brackets in prompts** — the system prompt instructs the model never to output `[Company Name]` etc.

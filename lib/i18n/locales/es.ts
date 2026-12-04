@@ -18,7 +18,7 @@ export const es: Translations = {
       {
         step: "01",
         title: "Sube tu currículum",
-        body: "Selecciona tu currículum en PDF (hasta 5 MB). La IA extrae automáticamente tus habilidades, experiencia y trayectoria.",
+        body: "Selecciona tu currículum en PDF (hasta 5 MB) o pégalo como texto. La IA extrae automáticamente tus habilidades, experiencia y trayectoria.",
       },
       {
         step: "02",
@@ -45,7 +45,7 @@ export const es: Translations = {
       },
       {
         title: "Resultados instantáneos",
-        body: "Impulsado por el modelo 70B de Groq — obtienes una carta completa en menos de 10 segundos.",
+        body: "Impulsado por Llama 4 Scout de Meta en Groq — obtienes una carta completa en menos de 10 segundos.",
       },
       {
         title: "Gratis y sin registro",
@@ -58,7 +58,7 @@ export const es: Translations = {
     items: [
       {
         q: "¿Cómo funciona el generador de carta de presentación con IA?",
-        a: "Sube tu currículum en PDF y pega la descripción del puesto. La IA analiza tu experiencia y los requisitos del cargo, generando una carta personalizada en segundos — sin plantillas, sin marcadores.",
+        a: "Sube tu currículum en PDF (o pégalo como texto) y pega la descripción del puesto. La IA analiza tu experiencia y los requisitos del cargo, generando una carta personalizada en segundos — sin plantillas, sin marcadores.",
       },
       {
         q: "¿El generador de carta de presentación es gratuito?",
@@ -66,7 +66,7 @@ export const es: Translations = {
       },
       {
         q: "¿En qué formato debe estar mi currículum?",
-        a: "Sube tu currículum como archivo PDF (basado en texto, hasta 5 MB). Los PDFs de imágenes escaneadas no son compatibles.",
+        a: "Sube un PDF basado en texto (hasta 5 MB) o pega tu currículum como texto. Los PDFs de imágenes escaneadas no son compatibles.",
       },
       {
         q: "¿La carta tendrá texto con marcadores como [Nombre de la empresa]?",
@@ -74,7 +74,7 @@ export const es: Translations = {
       },
       {
         q: "¿Qué tan buena es la carta de presentación generada por IA?",
-        a: "Utiliza el modelo llama-3.3-70b-versatile de Groq para producir cartas profesionales y personalizadas con una apertura sólida, habilidades alineadas, motivación genuina y un cierre seguro — estructuradas para causar impacto.",
+        a: "Utiliza el modelo Llama 4 Scout de Meta, ejecutado en Groq, para producir cartas profesionales y personalizadas con una apertura sólida, habilidades alineadas, motivación genuina y un cierre seguro — estructuradas para causar impacto.",
       },
       {
         q: "¿Esta herramienta de IA es mejor que ChatGPT para cartas de presentación?",
@@ -82,7 +82,7 @@ export const es: Translations = {
       },
       {
         q: "¿Qué modelo de IA impulsa esta herramienta?",
-        a: "Utiliza el llama-3.3-70b-versatile de Groq, uno de los modelos de lenguaje de código abierto más capaces, ejecutándose en el hardware LPU de Groq para inferencia casi instantánea.",
+        a: "Utiliza Llama 4 Scout de Meta, un modelo rápido de pesos abiertos de Meta, ejecutándose en el hardware LPU de Groq para inferencia casi instantánea.",
       },
       {
         q: "¿Puedo usar esta herramienta para cualquier tipo de trabajo o sector?",
