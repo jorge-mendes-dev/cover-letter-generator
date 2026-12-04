@@ -2,17 +2,18 @@
 
 Upload your PDF résumé and paste a job description — get a tailored, AI-generated cover letter in seconds.
 
-Built with **Next.js 16**, **React 19**, and **Groq's `llama-3.3-70b-versatile`** model via the Vercel AI SDK.
+Built with **Next.js 16**, **React 19**, and **Meta's Llama 4 Scout** (`meta-llama/llama-4-scout-17b-16e-instruct`) on Groq via the Vercel AI SDK.
 
 ---
 
 ## Features
 
-- **PDF résumé parsing** — server-side text extraction via `pdf-parse` (text-based PDFs only)
+- **PDF résumé parsing** — server-side text extraction via `unpdf` (text-based PDFs only), or paste the résumé as text
+- **English, Spanish or Brazilian Portuguese** — the letter's language follows the job description (English when unsure); if the letter comes back in another language, generation is retried once with a stricter instruction
 - **AI-generated cover letters** — structured output with Zod validation; no hallucinated placeholders
 - **ElevenLabs-inspired UI** — Cormorant Garamond display type, Inter body, soft light palette
 - **Error boundary** — catches unexpected render errors with a graceful fallback UI
-- **Input validation** — PDF type/size checks (≤ 5 MB), non-empty job description required
+- **Input validation** — PDF type/size checks (≤ 5 MB) or non-empty pasted text, non-empty job description required
 
 ---
 
@@ -22,8 +23,8 @@ Built with **Next.js 16**, **React 19**, and **Groq's `llama-3.3-70b-versatile`*
 |---|---|
 | Framework | Next.js 16.2 (App Router) |
 | UI | React 19 · TypeScript · Tailwind CSS v4 |
-| AI | Vercel AI SDK v6 · `@ai-sdk/groq` · `llama-3.3-70b-versatile` |
-| PDF parsing | `pdf-parse` v2 (Node.js runtime) |
+| AI | Vercel AI SDK v6 · `@ai-sdk/groq` · `meta-llama/llama-4-scout-17b-16e-instruct` |
+| PDF parsing | `unpdf` (Node.js runtime) |
 | Validation | Zod v4 |
 
 ---
@@ -97,18 +98,27 @@ npm start
 
 | Field | Type | Constraint |
 |---|---|---|
-| `resume` | `File` (PDF) | ≤ 5 MB, text-based |
+| `resume` | `File` (PDF) | ≤ 5 MB, text-based. Required unless `resumeText` is sent |
+| `resumeText` | `string` | Plain-text résumé; used instead of `resume` when non-empty |
 | `jobDescription` | `string` | Non-empty |
 
 **Response** `200 OK`:
 
 ```json
-{ "coverLetter": "..." }
+{
+  "coverLetter": "...",
+  "candidateName": "...",
+  "candidateEmail": "...",
+  "candidatePhone": "...",
+  "candidateLinkedin": "..."
+}
 ```
 
-**Error responses**: `400` (invalid input), `422` (PDF parse failure), `500` (server/AI error).
+Contact fields are omitted when the model returns `null` for them (usually when the résumé doesn't include them).
 
-The route runs on the **Node.js runtime** (not Edge) because `pdf-parse` requires Node.js APIs. Resume text is truncated to 8 000 characters before being sent to the model.
+**Error responses**: `400` (invalid input), `413` (`Content-Length` over the 5 MB limit), `422` (PDF parse failure), `500` (server/AI error).
+
+The route runs on the **Node.js runtime** (not Edge). Résumé text, uploaded or pasted, is truncated to 8 000 characters before being sent to the model.
 
 ---
 

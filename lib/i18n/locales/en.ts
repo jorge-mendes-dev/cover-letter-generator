@@ -16,7 +16,7 @@ export const en = {
       {
         step: "01",
         title: "Upload your résumé",
-        body: "Select your PDF résumé (up to 5 MB). The AI extracts your skills, experience, and background automatically.",
+        body: "Select your PDF résumé (up to 5 MB) or paste it as text. The AI extracts your skills, experience, and background automatically.",
       },
       {
         step: "02",
@@ -43,7 +43,7 @@ export const en = {
       },
       {
         title: "Instant results",
-        body: "Powered by Groq's 70B model — you get a full cover letter in under 10 seconds.",
+        body: "Powered by Meta's Llama 4 Scout on Groq — you get a full cover letter in under 10 seconds.",
       },
       {
         title: "Free & no signup",
@@ -56,7 +56,7 @@ export const en = {
     items: [
       {
         q: "How does the AI cover letter generator work?",
-        a: "Upload your PDF résumé and paste the job description. The AI analyzes your experience and the job requirements, then generates a tailored cover letter in seconds — no templates, no placeholders.",
+        a: "Upload your PDF résumé (or paste it as text) and paste the job description. The AI analyzes your experience and the job requirements, then generates a tailored cover letter in seconds — no templates, no placeholders.",
       },
       {
         q: "Is the cover letter generator free?",
@@ -64,7 +64,7 @@ export const en = {
       },
       {
         q: "What file format does my résumé need to be?",
-        a: "Upload your résumé as a PDF file (text-based, up to 5 MB). Scanned image PDFs are not supported.",
+        a: "Upload a text-based PDF (up to 5 MB) or paste your résumé as plain text. Scanned image PDFs are not supported.",
       },
       {
         q: "Will the cover letter have placeholder text like [Company Name]?",
@@ -72,7 +72,7 @@ export const en = {
       },
       {
         q: "How good is the AI-generated cover letter?",
-        a: "It uses Groq's llama-3.3-70b-versatile model to produce professional, tailored letters with a strong opening, aligned skills, genuine motivation, and a confident close — structured for impact.",
+        a: "It uses Meta's Llama 4 Scout model, running on Groq, to produce professional, tailored letters with a strong opening, aligned skills, genuine motivation, and a confident close — structured for impact.",
       },
       {
         q: "Is this AI tool better than ChatGPT for writing cover letters?",
@@ -80,7 +80,7 @@ export const en = {
       },
       {
         q: "What AI model powers this cover letter tool?",
-        a: "It uses Groq's llama-3.3-70b-versatile, one of the most capable open-source large language models, running on Groq's LPU hardware for near-instant inference.",
+        a: "It uses Meta's Llama 4 Scout, a fast open-weight model from Meta, running on Groq's LPU hardware for near-instant inference.",
       },
       {
         q: "Can I use this AI tool for any type of job or industry?",
